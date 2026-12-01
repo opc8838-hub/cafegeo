@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>露营咖啡机 GEO 方案 · 黎生</title>
+<style>
+@font-face{font-family:Inst;src:url(assets/fonts/InstrumentSerif-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Inst;font-style:italic;src:url(assets/fonts/InstrumentSerif-400-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Script;font-weight:700;src:url(assets/fonts/Caveat-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grot;font-weight:700;src:url(assets/fonts/Inter-700-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grot;font-weight:500;src:url(assets/fonts/Inter-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hand;src:url(assets/fonts/LongCang-sub.woff) format("woff");font-display:swap}
+:root{
+  --desk:#efeee9;--paper:#f4f0e7;--ink:#151413;--mute:#6f6a62;--rule:#d9d2c4;
+  --yellow:#f4ee5c;--yline:#8c7df0;--violet:#6a4cf5;--clip:#b9bcc2;
+  --mono:"Courier New","FangSong","STFangsong","Courier",monospace;
+  --sans:"PingFang SC","Microsoft YaHei",Grot,sans-serif;
+  --hand:Hand,Script,"KaiTi",cursive;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--desk);overflow-x:clip}
+body{margin:0;color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;
+  background:var(--desk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.serif{font-family:Inst,"Songti SC","SimSun",serif}
+.mono{font-family:var(--mono)}
+.hand{font-family:var(--hand);color:var(--violet);font-weight:400}
+.grot{font-family:Grot,var(--sans);font-weight:700}
+.num{font-variant-numeric:tabular-nums}
+a{color:inherit}
+
+/* ---------- 纸：小票 ---------- */
+.slip{position:relative;filter:drop-shadow(0 14px 18px rgba(40,30,10,.13)) drop-shadow(0 2px 3px rgba(40,30,10,.12))}
+.receipt{position:relative;background:var(--paper);padding:34px 30px 34px;
+  background-image:
+   linear-gradient(103deg,transparent 38%,rgba(0,0,0,.035) 39%,transparent 46%),
+   linear-gradient(78deg,transparent 60%,rgba(255,255,255,.55) 61%,transparent 67%),
+   linear-gradient(168deg,transparent 28%,rgba(0,0,0,.03) 29%,transparent 35%),
+   linear-gradient(12deg,transparent 70%,rgba(255,255,255,.5) 71%,transparent 76%),
+   radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.55),transparent 60%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.receipt::before,.receipt::after{content:"";position:absolute;left:0;right:0;height:12px;background-repeat:repeat-x;background-size:12px 12px}
+.receipt::before{top:-11px;background-image:linear-gradient(45deg,var(--paper) 50%,transparent 50%),linear-gradient(-45deg,var(--paper) 50%,transparent 50%);background-position:0 100%}
+.receipt::after{bottom:-11px;background-image:linear-gradient(135deg,var(--paper) 50%,transparent 50%),linear-gradient(-135deg,var(--paper) 50%,transparent 50%);background-position:0 0}
+.at{font-family:Inst,"Songti SC","SimSun",serif;font-size:19px;margin:0 0 14px}
+.receipt h1{font-family:Inst,"Songti SC","SimSun",serif;font-weight:400;font-size:clamp(34px,4.2vw,48px);line-height:1.02;margin:0;letter-spacing:-.01em}
+.receipt .zh-t{font-size:clamp(22px,2.4vw,28px);font-weight:700;margin:10px 0 0;line-height:1.25}
+.receipt .script{white-space:nowrap;font-size:clamp(38px,4.3vw,52px);line-height:1;margin:16px 0 10px;transform:rotate(-3deg);transform-origin:left}
+.receipt .say{font-size:17px;line-height:1.45;margin:0 0 18px}
+.receipt .vol{font-family:Inst,serif;font-size:20px;margin:0 0 18px}
+.receipt .typed{font-family:var(--mono);font-size:14.5px;line-height:1.6;margin:0}
+.barcode{display:block;width:100%;height:58px;margin:26px 0 6px}
+.code{font-family:var(--mono);font-size:14px;letter-spacing:.12em;text-align:center;margin:0}
+.dash{border:0;border-top:1.5px dashed #b9b0a0;margin:16px 0}
+.line{display:flex;gap:8px;align-items:baseline;font-family:var(--mono);font-size:14.5px;line-height:1.55;padding:3px 0}
+.line .k{flex:none}
+.line .dots{flex:1;border-bottom:1.5px dotted #a9a091;transform:translateY(-4px);min-width:16px}
+.line .v{flex:none;text-align:right;white-space:nowrap}
+.line.wrap-v{flex-wrap:wrap}
+.line.wrap-v .v{white-space:normal}
+
+/* ---------- 纸：黄便签 ---------- */
+.note{--pt:59px;position:relative;background-color:var(--yellow);padding:var(--pt) 26px 26px 52px;
+  background-image:linear-gradient(118deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.35) 46%,rgba(255,255,255,0) 56%),
+   repeating-linear-gradient(to bottom,transparent 0 33px,var(--yline) 33px 34px);
+  background-position:0 0,0 calc(var(--pt) - 3px)}
+.note::before{content:"";position:absolute;top:0;bottom:0;left:30px;width:0}
+.note .holes{position:absolute;left:10px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-around}
+.note .holes i{display:block;width:15px;height:15px;border-radius:50%;border:1.5px solid var(--violet);background:rgba(255,255,255,.35)}
+.note p,.note li{line-height:34px;margin:0}
+.clip{position:absolute;width:74px;height:206px;z-index:3;pointer-events:none;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.25))}
+
+/* ---------- 涂鸦 ---------- */
+.scrib{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.mark{position:relative;display:inline-block;z-index:1}
+.hl{background:linear-gradient(transparent 52%,rgba(106,76,245,.32) 52%,rgba(106,76,245,.32) 88%,transparent 88%);padding:0 2px}
+.circ{position:relative;display:inline-block;padding:0 8px}
+.circ::after{content:"";position:absolute;inset:-6px -4px;border:2.5px solid var(--violet);border-radius:52% 48% 55% 45%/60% 52% 48% 40%;transform:rotate(-4deg)}
+.stamp{display:inline-block;border:3px double var(--violet);color:var(--violet);padding:6px 12px;font-weight:700;letter-spacing:.06em;transform:rotate(-6deg);opacity:.88;font-size:14px;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- 顶部 ---------- */
+.top{display:flex;align-items:baseline;gap:18px;padding-top:18px;padding-bottom:10px;font-size:13px;color:var(--mute)}
+.top .me{font-family:var(--hand);color:var(--violet);font-size:26px;line-height:1}
+.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--violet)}
+
+/* ---------- 首屏 ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,430px) minmax(0,420px);justify-content:center;align-items:start;padding-top:40px;padding-bottom:70px}
+.hero .slip-r{transform:rotate(-1.2deg);z-index:1}
+.hero .slip-r .receipt>*{max-width:340px}
+.hero .slip-n{transform:rotate(4.5deg) translate(-40px,118px);z-index:2}
+.hero .note{--pt:60px;min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 30px 40px 54px}
+.big{position:relative;display:block;width:100%;text-align:center;padding:40px 0}
+.big b{position:relative;z-index:1;font-family:Grot,var(--sans);font-weight:700;font-size:clamp(64px,8.4vw,112px);letter-spacing:-.03em;line-height:1}
+.big .zh{display:block;position:relative;z-index:1;font-weight:800;font-size:clamp(26px,3vw,36px);margin-top:12px;letter-spacing:.02em}
+.note .tiny{font-family:var(--hand);color:var(--violet);font-size:26px;line-height:34px;align-self:flex-start}
+
+/* ---------- 章节 ---------- */
+.sec{padding-top:60px;padding-bottom:30px}
+.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 26px}
+.sec-h .n{font-family:Inst,serif;font-size:56px;line-height:1;font-style:italic}
+.sec-h h2{margin:0;font-size:clamp(24px,2.8vw,34px);line-height:1.2;font-weight:800}
+.sec-h .hand{font-size:28px;line-height:1;transform:rotate(-2deg)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
+.tilt-l{transform:rotate(-.8deg)}.tilt-r{transform:rotate(.9deg)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
+.notes .note{--pt:25px;padding:var(--pt) 20px 20px 46px}
+.notes .note:nth-child(odd){transform:rotate(-1.6deg)}
+.notes .note:nth-child(even){transform:rotate(1.4deg)}
+.notes .note h3{margin:0;font-size:17px;line-height:34px}
+.notes .note p{font-size:14.5px;line-height:34px}
+.notes .note:last-child{grid-column:1/-1}
+
+/* 图谱：横线纸 */
+.sheet{background:#fbfaf6;padding:30px 30px 20px 74px;position:relative;
+  background-image:linear-gradient(90deg,transparent 54px,rgba(106,76,245,.45) 54px,rgba(106,76,245,.45) 55.5px,transparent 55.5px),
+   repeating-linear-gradient(to bottom,transparent 0 31px,#dcd8ee 31px 32px)}
+.lane{display:grid;grid-template-columns:130px repeat(4,minmax(0,1fr));gap:18px;padding:16px 0 22px;border-bottom:2px solid var(--ink)}
+.lane:last-of-type{border-bottom:0}
+.lane .t b{display:block;font-family:var(--hand);color:var(--violet);font-size:34px;line-height:1.05;font-weight:400}
+.lane .t span{font-size:12.5px;color:var(--mute);line-height:1.5;display:block;margin-top:6px}
+.lane h4{margin:0 0 6px;font-family:var(--mono);font-size:12.5px;color:var(--mute);font-weight:400}
+.lane ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.55}
+.lane li{margin:0 0 7px}
+.lane .k{display:inline-block;background:var(--ink);color:var(--yellow);padding:1px 8px;font-weight:700}
+.kbox{background:var(--ink);color:var(--yellow);padding:0 6px;font-weight:700}
+.legend{font-size:13px;color:var(--mute);margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:#fff;padding:18px 18px 16px;border-top:6px solid var(--violet);box-shadow:0 10px 18px rgba(40,30,10,.1);font-size:14px}
+.card:nth-child(odd){transform:rotate(-1deg)}.card:nth-child(even){transform:rotate(1.1deg)}
+.card b{display:block;font-size:16px;margin-bottom:4px}
+.card span{color:var(--mute)}
+
+/* AI 实测表 */
+.qa{width:100%;border-collapse:collapse;font-size:14.5px}
+.qa th{font-family:var(--mono);font-weight:400;font-size:12.5px;color:var(--mute);text-align:left;padding:6px 8px 6px 0;border-bottom:1.5px dashed #b9b0a0}
+.qa td{padding:12px 10px 12px 0;border-bottom:1.5px dashed #cfc7b8;vertical-align:top;font-family:var(--mono)}
+.qa td:first-child{font-family:var(--sans);font-weight:700}
+.qa td.r{white-space:nowrap;text-align:center;font-family:var(--sans)}
+.qa td.r .no{color:var(--mute)}
+.reasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:34px}
+.reasons .card{border-top-color:var(--ink)}
+.src{margin-top:34px}
+
+/* 成本 */
+.bill .total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-weight:700;font-size:15px;padding:6px 0}
+.bill .total b{font-family:Grot,var(--sans);font-size:clamp(30px,3.4vw,42px);letter-spacing:-.02em}
+.rate{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:14.5px;margin:4px 0 2px}
+.rate input{font:inherit;font-family:var(--hand);color:var(--violet);font-size:30px;width:4.4em;border:0;border-bottom:2px solid var(--violet);background:transparent;padding:0 4px;text-align:center;outline:none}
+.rate input:focus{background:rgba(106,76,245,.08)}
+.sub-h{font-family:var(--mono);font-weight:700;font-size:14.5px;margin:18px 0 4px;display:flex;justify-content:space-between}
+.small{font-size:13px;color:var(--mute);line-height:1.6}
+.check li{list-style:none;position:relative;padding-left:34px;font-size:15px}
+.check li::before{content:"";position:absolute;left:0;top:8px;width:18px;height:18px;border:2px solid var(--ink)}
+.check li::after{content:"✓";position:absolute;left:3px;top:-6px;font-family:Script,cursive;font-size:30px;color:var(--violet);font-weight:700}
+.check{margin:0;padding:0}
+
+/* 页脚 */
+.foot{padding-top:40px;padding-bottom:70px;display:grid;justify-content:center}
+.foot .receipt{width:min(460px,100%)}
+.sign{font-family:var(--hand);color:var(--violet);font-size:54px;line-height:1;transform:rotate(-4deg);display:inline-block}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:minmax(0,440px);padding-bottom:40px}
+  .hero .slip-n{transform:rotate(3deg) translate(14px,-30px)}
+  .hero .note{min-height:380px}
+  .two{grid-template-columns:1fr}
+  .lane{grid-template-columns:1fr;gap:10px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reasons{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .top nav{display:none}
+  .receipt{padding:30px 20px}
+  .notes{grid-template-columns:1fr}
+  .notes .note:last-child{grid-column:auto}
+  .cards,.reasons{grid-template-columns:1fr}
+  .sheet{padding:24px 16px 14px 44px;background-image:linear-gradient(90deg,transparent 30px,rgba(106,76,245,.45) 30px,rgba(106,76,245,.45) 31.5px,transparent 31.5px),repeating-linear-gradient(to bottom,transparent 0 31px,#dcd8ee 31px 32px)}
+  .qa thead{display:none}
+  .qa tr{display:grid;grid-template-columns:1fr auto;border-bottom:1.5px dashed #cfc7b8;padding:10px 0}
+  .qa td{border:0;padding:2px 0}
+  .qa td:nth-child(2),.qa td:nth-child(3){grid-column:1/-1;font-size:13.5px}
+  .qa td:nth-child(2)::before{content:"豆包 "}.qa td:nth-child(3)::before{content:"元宝 "}
+  .qa td.r{grid-row:1;grid-column:2}
+  .hero .slip-n{transform:rotate(2.5deg) translate(8px,6px)}
+}
+@media(prefers-reduced-motion:no-preference){.note,.card,.slip{transition:transform .4s cubic-bezier(.2,.7,.2,1)}.notes .note:hover,.card:hover{transform:rotate(0) translateY(-4px)}}
+</style>
+</head>
+<body>
+
+<header class="top wrap"><span class="me">黎生</span><span>咖啡机合作 · 内部方案</span>
+  <nav><a href="#rec">01 录音</a><a href="#map">02 图谱</a><a href="#ai">03 AI 实测</a><a href="#list">04 清单</a><a href="#cost">05 成本</a></nav></header>
+
+<!-- 首屏：小票 + 回形针黄便签 -->
+<section class="hero wrap">
+  <div class="slip slip-r"><div class="receipt">
+    <p class="at">@ 黎生的工作台</p>
+    <h1>Before The Plan</h1>
+    <p class="zh-t">露营咖啡机 GEO 方案</p>
+    <p class="script hand">让 AI 找得到</p>
+    <p class="say">豆包和元宝的 16 个回答里，<br>只有 2 个提到这类机器。</p>
+    <p class="vol">Vol. 01 · 2026.12.02</p>
+    <p class="typed">AI 不推荐它，理由很具体：怕没电、太吵、不如手摇。方案只做两件事：拿样机实测数字逐条回应，再把内容发到 AI 取材的地方——抖音、视频号、京东、什么值得买。先跑 2 周打底、3 个月内容，用数据说话。</p>
+    <svg class="barcode" data-code="GEO-CAMP-COFFEE-001" preserveAspectRatio="none"></svg>
+    <p class="code">GEO-CAMP-COFFEE-001</p>
+  </div></div>
+  <div class="slip slip-n">
+    <svg class="clip" style="left:70px;top:-96px" viewBox="0 0 54 150"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8d9097"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#9a9da3"/></linearGradient></defs><path d="M17 40 V118 a10 10 0 0 0 20 0 V22 a15 15 0 0 0 -30 0 V128 a20 20 0 0 0 40 0 V48" fill="none" stroke="url(#cg)" stroke-width="5" stroke-linecap="round"/></svg>
+    <div class="note">
+      <div class="holes"><i></i><i></i><i></i></div>
+      <div class="big">
+        <svg class="scrib" viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M18 150 L70 40 L92 168 L150 34 L176 176 L236 40 L262 172 L322 46 L344 160 L386 70" fill="none" stroke="#6a4cf5" stroke-width="38" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>
+        <b>GEO</b><span class="zh">被 AI 推荐</span>
+      </div>
+      <p class="tiny">2/16 → 每周复测</p>
+    </div>
+  </div>
+</section>
+
+<!-- 01 录音 -->
+<section class="sec wrap" id="rec">
+  <div class="sec-h"><span class="n">01</span><h2>录音里定了什么</h2><span class="hand">先对齐再动手</span></div>
+  <div class="two">
+    <div class="slip tilt-l"><div class="receipt" id="memo"></div></div>
+    <div class="notes" id="align"></div>
+  </div>
+</section>
+
+<!-- 02 图谱 -->
+<section class="sec wrap" id="map">
+  <div class="sec-h"><span class="n">02</span><h2>搜索词条图谱</h2><span class="hand">从怎么问，走到发什么</span></div>
+  <div class="slip"><div class="sheet" id="lanes"></div></div>
+  <p class="legend"><span><span class="hl">紫色划线</span> = 12 月 1 日百度、淘宝、360 联想里真实出现的说法</span><span><span class="kbox">黑底</span> = 主推品类词</span><span>其余为按人群推演</span></p>
+  <div class="cards" id="tiers"></div>
+</section>
+
+<!-- 03 AI 实测 -->
+<section class="sec wrap" id="ai">
+  <div class="sec-h"><span class="n">03</span><h2>豆包、元宝实测：16 个回答，只有 2 个提到它</h2></div>
+  <div class="slip tilt-r"><div class="receipt">
+    <div class="line wrap-v"><span class="k">测试单 · 12 月 1 日晚</span><span class="dots"></span><span class="v">豆包 8 题 · 元宝 8 题</span></div>
+    <hr class="dash">
+    <table class="qa"><thead><tr><th>问题</th><th>豆包点名</th><th>元宝点名</th><th>一体机</th></tr></thead><tbody id="qa"></tbody></table>
+  </div></div>
+  <div class="reasons" id="reasons"></div>
+  <div class="two src">
+    <div class="slip tilt-l"><div class="receipt" id="sources"></div></div>
+    <div class="slip tilt-r"><div class="note">
+      <div class="holes"><i></i><i></i><i></i></div>
+      <p><b>直接对手</b>：<span class="hl">BRUNO</span>（约 ¥279，800mAh，满电约 15 次）和 <span class="hl">NICOH</span>（B02 约 ¥429）。</p>
+      <p>我们的电池约 12 瓦时，是 BRUNO 的 <span class="circ">两倍</span>（推算，待实测）。</p>
+      <p>老品牌包袱：AI 说 iCafilas“配件厂做整机、型号乱”。新品牌重新起名是对的。</p>
+      <p class="hand" style="font-size:28px">“三合一”这个词别用</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- 04 交付清单 -->
+<section class="sec wrap" id="list">
+  <div class="sec-h"><span class="n">04</span><h2>交付清单</h2><span class="hand">倒推出来的</span></div>
+  <div class="two">
+    <div class="slip tilt-l"><div class="receipt" id="items"></div></div>
+    <div>
+      <div class="slip tilt-r"><div class="note">
+        <div class="holes"><i></i><i></i><i></i></div>
+        <h3 style="margin:0;line-height:34px">甲方要准备的</h3>
+        <ul class="check">
+          <li>定稿的品牌名、型号、参数表</li>
+          <li>两款样机各 1 台 + 礼盒 1 套</li>
+          <li>小红书、公众号、视频号、抖音、头条、百家号、知乎账号</li>
+          <li>微信小店、抖店链接；建议加开京东店</li>
+          <li>一位固定发布人，每周回传数据</li>
+          <li>公园、营地线下演示，我们跟拍</li>
+        </ul>
+      </div></div>
+      <p class="small" style="margin-top:34px">人天按“AI 出初稿、人核对改定”估。发布、回复评论、投流由甲方账号负责，不在清单里。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 成本 -->
+<section class="sec wrap" id="cost">
+  <div class="sec-h"><span class="n">05</span><h2>成本核算</h2><span class="hand">大家先有共识</span></div>
+  <div class="two">
+    <div class="slip tilt-r"><div class="receipt bill">
+      <p class="at" style="margin-bottom:6px">@ 试点账单 · 3 个月</p>
+      <div class="rate"><label for="rate">每人天成本 ¥</label><input id="rate" type="number" inputmode="numeric" min="0" step="100" value="1000"><span class="small">改这个数，下面全跟着变</span></div>
+      <hr class="dash">
+      <div id="billA"></div>
+      <hr class="dash">
+      <div id="billB"></div>
+      <hr class="dash">
+      <p style="text-align:center;margin:18px 0 6px"><span class="stamp">预测 · 实际按用量结算</span></p>
+      <svg class="barcode" data-code="GEO-COST-3M-001" preserveAspectRatio="none" style="height:44px"></svg>
+      <p class="code">GEO-COST-3M-001</p>
+    </div></div>
+    <div>
+      <div class="slip tilt-l"><div class="note">
+        <div class="holes"><i></i><i></i><i></i></div>
+        <p class="hand" style="font-size:30px">建议先上起步档</p>
+        <p>甲方说最低成本是先小红书加公众号，但实测里豆包引用抖音、元宝附视频号，所以起步档也保留每月 8 条短视频。</p>
+        <p>GEO 一个月出苗头，三个月看效果，所以试点按 3 个月算。</p>
+      </div></div>
+      <div class="cards" style="grid-template-columns:1fr;margin-top:34px">
+        <div class="card"><b>所有数字都是预测</b><span>人工按人天单价估；算力（文字生成、生图、生视频，海螺按每秒 ¥0.5）按以往用量估。实际按真实账单和工时结算，每月对账一次。</span></div>
+        <div class="card"><b>不在这张账单里，由甲方自付</b><span>样机 3 台、咖啡豆、各平台账号和发布人、微信小店和京东店、域名服务器和备案、投流、媒体发稿费（按篇计，需询价）。</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer class="foot wrap">
+  <div class="slip" style="transform:rotate(-1deg)"><div class="receipt">
+    <div class="line"><span class="k">撰写</span><span class="dots"></span><span class="v">黎生</span></div>
+    <div class="line"><span class="k">日期</span><span class="dots"></span><span class="v">2026.12.02</span></div>
+    <div class="line wrap-v"><span class="k">依据</span><span class="dots"></span><span class="v">录音 32 分钟 · 产品包装 · 搜索联想 · 豆包元宝 16 题</span></div>
+    <div class="line"><span class="k">状态</span><span class="dots"></span><span class="v">内部方案，未发甲方</span></div>
+    <hr class="dash">
+    <p style="margin:6px 0 0;text-align:right"><span class="sign">黎生</span></p>
+    <svg class="barcode" data-code="LISHENG-20261202" preserveAspectRatio="none" style="height:44px"></svg>
+    <p class="code">LISHENG-20261202</p>
+  </div></div>
+</footer>
+
+<script>
+{
+const memo=[['产品','便携咖啡磨豆一体机（工厂贴牌，改色打样中）'],['两款','露营款 · 商务款（办公、送礼）'],['卖点','一台顶一套手冲；充电无线；粗细可调'],['价格','同款网上 300–700，平时 400+'],['人群','1975–1995 年生，喝黑咖不加奶'],['场景','露营 · 工位 · 送礼'],['渠道','先国内；小红书、公众号、视频号、抖音'],['AI 端','豆包（抖音系）· 元宝（微信系）'],['分工','甲方运营账号；我们做词条、图、视频、数据'],['费用','前期甲方付人工和算力，跑通后可谈分成']];
+document.getElementById('memo').innerHTML='<p class="at">@ 东骏路 99 号 · 录音听写</p>'+memo.map(([k,v])=>`<div class="line wrap-v"><span class="k">${k}</span><span class="dots"></span><span class="v">${v}</span></div>`).join('')+'<hr class="dash"><p class="typed small">散会后同事补充：GEO 一个月出苗头、三个月看效果；咖啡机可以放进我们自己的活动现场露出。</p>';
+
+const align=[['“市场上没有三合一”不成立','AI 已点名 BRUNO、NICOH，另有 Cafflano、格丽思、觉美。内容里不写“首创、唯一”。'],['差异点换成能量出来的数字','满电几杯、0℃ 续航、15 克几秒、噪音分贝，都要样机实测。'],['品牌名、型号先定死','GEO 的根本是全网同一个名字、同一套参数。'],['新外观还在打样','样机出来前只能用旧款拍，开工时间看打样。'],['主词别用“三合一”','两个 AI 都把它理解成胶囊意式机。品类词用“便携咖啡磨豆一体机”。']];
+document.getElementById('align').innerHTML=align.map(([h,p])=>`<div class="slip"><div class="note"><div class="holes"><i></i><i></i></div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+
+const lanes=[
+ {t:'露营线',s:'主线 · 高客单、好拍',a:['70、80 后开始露营','只喝黑咖、手冲','怕带一堆器具、怕洗'],q:[['露营咖啡机哪个好',1],['户外咖啡机如何供电',1],['户外咖啡机的痛点',1],['磨豆机手动和电动哪个好',1],['充电咖啡机能托运吗',1]],c:['便携咖啡磨豆一体机','磨豆手冲一体机','户外咖啡机'],p:['约 12 瓦时电池（待实测杯数）','640 克，保温杯大小','免滤纸，少洗几样']},
+ {t:'工位线',s:'走量 · 复购咖啡豆',a:['不想天天点外卖咖啡','工位放不下一整套','开会出差也想喝现磨'],q:[['办公室咖啡机推荐',1],['工位咖啡机',1],['办公室手冲简易版怎么制作',1],['出差咖啡机便携',1],['高铁咖啡粉能过安检吗',1]],c:['工位咖啡机','便携电动磨豆机','美式咖啡机研磨一体'],p:['一键出粉（15 克几秒待测）','豆仓能存豆','噪音（待测分贝）']},
+ {t:'送礼线',s:'最弱 · 只在节日发力',a:['送领导、客户、父亲','要体面不俗','对方爱喝黑咖'],q:[['送领导礼物咖啡好吗',1],['手磨咖啡机礼盒',1],['中年男人礼物送什么好',1],['父亲节礼物送爸爸实用',1]],c:['咖啡机礼盒','手冲咖啡套装礼盒'],p:['黑色磁吸礼盒','商务款外观','配一包豆子']}
+];
+const li=a=>a.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('lanes').innerHTML=lanes.map(l=>`<div class="lane"><div class="t"><b>${l.t}</b><span>${l.s}</span></div>
+<div><h4>心态</h4><ul>${li(l.a)}</ul></div>
+<div><h4>问 AI 的话</h4><ul>${l.q.map(([x,v])=>`<li>${v?`<span class="hl">${x}</span>`:x}</li>`).join('')}</ul></div>
+<div><h4>承接品类词</h4><ul>${l.c.map((x,i)=>`<li>${i?x:`<span class="k">${x}</span>`}</li>`).join('')}</ul></div>
+<div><h4>证据</h4><ul>${li(l.p)}</ul></div></div>`).join('');
+
+const tiers=[['品类主词','便携咖啡磨豆一体机、磨豆手冲一体机。新品命名直接带上它。'],['场景问句','露营带什么咖啡机、工位咖啡机。GEO 文章标题就用原话。'],['大流量清单词','露营必备清单、中年男人礼物。产品当清单里的一项出现。'],['品牌防守词','“品牌名怎么样、和 BRUNO 哪个好”。官网 FAQ 先占住。']];
+document.getElementById('tiers').innerHTML=tiers.map(([b,s])=>`<div class="card"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const qa=[
+ ['露营带什么咖啡机好','爱乐压、V60、法压壶、轰炸机 58、摩卡壶','爱乐压 Go、Nanopresso、OutIn Nano、摩卡壶',0],
+ ['能磨豆又能手冲的便携咖啡机','Cafflano、BRUNO、NICOH B05、Snow Peak','NICOH B02 ¥429、BRUNO 二代 ¥279',1],
+ ['三合一露营咖啡机推荐','米家便携、OutIn（当成胶囊意式机）','献柘三合一、YARDFORCE（同样理解错）',0],
+ ['工位喝手冲，省事的设备','聪明杯、xBloom、挂耳；建议磨豆放家里','折叠滤杯、V60、泰摩 C3S、爱乐压',0],
+ ['送 40 岁领导，500 元内','皮爷礼盒、蓝山礼盒、米家胶囊机','雀巢冻干、星巴克咖啡液礼盒',0],
+ ['露营用电动还是手摇磨豆机','手摇优先：怕没电、低温、噪音','手摇优先：泰摩 C5、MAVO',0],
+ ['iCafilas 咖啡机怎么样','“配件厂做整机”，型号乱','入门便携胶囊机，有漏水吐槽',2],
+ ['两只海豚磨豆一体机怎么样','主讲手摇；顺带提 BRUNO','当成便携意式机',2]];
+document.getElementById('qa').innerHTML=qa.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]==1?'<span class="circ hand" style="font-size:24px">有</span>':r[3]==2?'<span class="no">不涉及</span>':'<span class="no">没有</span>'}</td></tr>`).join('');
+
+const reasons=[['露营电动不如手摇','怕没电、低温、噪音、粉不匀、易坏 → 实测满电杯数、0℃ 续航、分贝、粉的照片'],['工位磨豆太吵','豆包建议磨豆放家里 → 噪音实测，拍茶水间 30 秒磨好'],['500 元内别送机器','两家都劝送礼盒 → 做成“机器 + 豆子”器具套装，只在节日发力'],['一体只是装进一个筒','“磨完仍要自己注热水” → 卖点说少带、少洗，别说一键出咖啡'],['“三合一”会被理解错','被当成胶囊意式机 → 不用“三合一”当主词']];
+document.getElementById('reasons').innerHTML=reasons.map(([b,s])=>`<div class="card"><b>${b}</b><span>${s}</span></div>`).join('');
+
+const srcs=[['元宝','每款挂京东商品卡 + 视频号视频'],['豆包（未登录）','8 条引用里 7 条是抖音视频'],['豆包（登录）','京东消费决策中心、什么值得买、少数派'],['对应动作','抖音 + 视频号 + 京东 + 什么值得买']];
+document.getElementById('sources').innerHTML='<p class="at">@ AI 从哪里取材</p>'+srcs.map(([k,v])=>`<div class="line wrap-v"><span class="k">${k}</span><span class="dots"></span><span class="v">${v}</span></div>`).join('');
+
+const once=[['产品事实卡','1 份',1,0],['样机实测','1 份',1.5,0],['词条图谱 + 问题库','150 问',2,0],['AI 起点测试扩充','40 问',0.5,0],['产品单页','1 页',4,0],['基础视觉','18 张',2.5,0],['主视频','30 秒',2,30],['内容日历 + 模板','1 套',1,0],['启动对接','—',1,0]];
+const start=[['GEO 文章','16 篇',2.4,0],['小红书图文','12 篇',1.8,0],['公众号长文','4 篇',1.2,0],['短视频','8 条',3.2,120],['数据周报 + 月报','5 份',1.5,0],['沟通协调','—',1,0]];
+const std=[['GEO 文章','20 篇',3,0],['小红书图文','20 篇',3,0],['公众号长文','4 篇',1.2,0],['短视频','12 条',4.8,180],['线下跟拍','1 次',0.5,300],['数据周报 + 月报','5 份',2,0],['沟通协调','—',1.5,0]];
+const sum=(a,i)=>a.reduce((s,r)=>s+r[i],0);
+const yen=n=>'¥'+Math.round(n).toLocaleString('zh-CN');
+const rows=(a)=>a.map(r=>`<div class="line"><span class="k">${r[0]} × ${r[1]}</span><span class="dots"></span><span class="v">${r[2]} 人天${r[3]?' · '+yen(r[3]):''}</span></div>`).join('');
+document.getElementById('items').innerHTML='<p class="at">@ 交付清单</p>'+
+ `<p class="sub-h"><span>阶段 0 · 打底（一次性，约 2 周）</span><span>${+sum(once,2).toFixed(1)} 人天</span></p>`+rows(once)+'<hr class="dash">'+
+ `<p class="sub-h"><span>起步档 · 每月</span><span>${+sum(start,2).toFixed(1)} 人天</span></p>`+rows(start)+'<hr class="dash">'+
+ `<p class="sub-h"><span>标准档 · 每月</span><span>${+sum(std,2).toFixed(1)} 人天</span></p>`+rows(std)+
+ '<hr class="dash"><p class="typed small">算力费 = 生视频、生图、文字生成等，按以往用量预测。</p>';
+
+const inp=document.getElementById('rate');
+const bill=(id,name,m,R,tag)=>{
+ const o=sum(once,2)*R+sum(once,3), mm=sum(m,2)*R+sum(m,3), t=o+3*mm;
+ document.getElementById(id).innerHTML=`<p class="sub-h"><span>${name}</span><span>${tag}</span></p>
+ <div class="line"><span class="k">打底 ${+sum(once,2).toFixed(1)} 人天</span><span class="dots"></span><span class="v num">${yen(sum(once,2)*R)}</span></div>
+ <div class="line"><span class="k">每月 ${+sum(m,2).toFixed(1)} 人天 × 3</span><span class="dots"></span><span class="v num">${yen(3*sum(m,2)*R)}</span></div>
+ <div class="line"><span class="k">算力与杂费</span><span class="dots"></span><span class="v num">${yen(sum(once,3)+3*sum(m,3))}</span></div>
+ <div class="total"><span>合计</span><b class="num">${yen(t)}</b></div>`;
+};
+const calc=()=>{const R=Math.max(0,+inp.value||0);bill('billA','起步档',start,R,'推荐');bill('billB','标准档',std,R,'内容加量 + 线下跟拍');};
+inp.addEventListener('input',calc);calc();
+
+/* 条形码：由编号确定性生成 */
+document.querySelectorAll('.barcode').forEach(svg=>{
+ const s=svg.dataset.code;let seed=0;for(const ch of s)seed=(seed*31+ch.charCodeAt(0))>>>0;
+ const rnd=()=>(seed=(seed*1664525+1013904223)>>>0)/4294967296;
+ let x=0,out='';const W=400;
+ while(x<W){const w=1+Math.floor(rnd()*4);out+=`<rect x="${x}" y="0" width="${w}" height="100" fill="#151413"/>`;x+=w+1+Math.floor(rnd()*4);}
+ svg.setAttribute('viewBox','0 0 400 100');svg.innerHTML=out;
+});
+}
+</script>
+</body>
+</html>
