@@ -11,13 +11,14 @@
 @font-face{font-family:Script;font-weight:700;src:url(assets/fonts/Caveat-700-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Grot;font-weight:700;src:url(assets/fonts/Inter-700-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Grot;font-weight:500;src:url(assets/fonts/Inter-500-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Hand;src:url(assets/fonts/LongCang-sub.woff) format("woff");font-display:swap}
+@font-face{font-family:Pen;src:url(assets/fonts/Pen.woff) format("woff");font-display:swap}
 :root{
   --desk:#efeee9;--paper:#f4f0e7;--ink:#151413;--mute:#6f6a62;--rule:#d9d2c4;
   --yellow:#f4ee5c;--yline:#8c7df0;--violet:#6a4cf5;--clip:#b9bcc2;
   --mono:"Courier New","FangSong","STFangsong","Courier",monospace;
   --sans:"PingFang SC","Microsoft YaHei",Grot,sans-serif;
-  --hand:Hand,Script,"KaiTi",cursive;
+  --hand:Script,cursive;
+  --pen:Pen,Script,cursive;
 }
 *{box-sizing:border-box;min-width:0}
 html{background:var(--desk);overflow-x:clip}
@@ -26,7 +27,9 @@ body{margin:0;color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip;
 .wrap{max-width:1180px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .serif{font-family:Inst,"Songti SC","SimSun",serif}
 .mono{font-family:var(--mono)}
-.hand{font-family:var(--hand);color:var(--violet);font-weight:400}
+.hand{font-family:var(--hand);color:var(--violet);font-weight:700}
+.pen{font-family:var(--pen);color:var(--violet);font-weight:400}
+.uline{padding-bottom:7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8'%3E%3Cpath d='M0 5 Q6 0 12 4 T24 4' fill='none' stroke='%236a4cf5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") left bottom/24px 8px repeat-x}
 .grot{font-family:Grot,var(--sans);font-weight:700}
 .num{font-variant-numeric:tabular-nums}
 a{color:inherit}
@@ -47,7 +50,7 @@ a{color:inherit}
 .at{font-family:Inst,"Songti SC","SimSun",serif;font-size:19px;margin:0 0 14px}
 .receipt h1{font-family:Inst,"Songti SC","SimSun",serif;font-weight:400;font-size:clamp(34px,4.2vw,48px);line-height:1.02;margin:0;letter-spacing:-.01em}
 .receipt .zh-t{font-size:clamp(22px,2.4vw,28px);font-weight:700;margin:10px 0 0;line-height:1.25}
-.receipt .script{white-space:nowrap;font-size:clamp(38px,4.3vw,52px);line-height:1;margin:16px 0 10px;transform:rotate(-3deg);transform-origin:left}
+.receipt .script{white-space:nowrap;font-size:clamp(54px,6vw,76px);line-height:1;margin:26px 0 10px -4px;transform:rotate(-4deg);transform-origin:left}
 .receipt .say{font-size:17px;line-height:1.45;margin:0 0 18px}
 .receipt .vol{font-family:Inst,serif;font-size:20px;margin:0 0 18px}
 .receipt .typed{font-family:var(--mono);font-size:14.5px;line-height:1.6;margin:0}
@@ -83,7 +86,8 @@ a{color:inherit}
 
 /* ---------- 顶部 ---------- */
 .top{display:flex;align-items:baseline;gap:18px;padding-top:18px;padding-bottom:10px;font-size:13px;color:var(--mute)}
-.top .me{font-family:var(--hand);color:var(--violet);font-size:26px;line-height:1}
+.top .me{font-weight:800;font-size:17px;color:var(--ink);line-height:1}
+.top .me i{font-family:var(--pen);font-style:normal;color:var(--violet);font-size:32px;margin-left:8px;font-weight:400;vertical-align:-6px}
 .top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono)}
 .top nav a{text-decoration:none}
 .top nav a:hover{color:var(--violet)}
@@ -97,14 +101,14 @@ a{color:inherit}
 .big{position:relative;display:block;width:100%;text-align:center;padding:40px 0}
 .big b{position:relative;z-index:1;font-family:Grot,var(--sans);font-weight:700;font-size:clamp(64px,8.4vw,112px);letter-spacing:-.03em;line-height:1}
 .big .zh{display:block;position:relative;z-index:1;font-weight:800;font-size:clamp(26px,3vw,36px);margin-top:12px;letter-spacing:.02em}
-.note .tiny{font-family:var(--hand);color:var(--violet);font-size:26px;line-height:34px;align-self:flex-start}
+.note .tiny{font-family:var(--hand);font-weight:700;color:var(--violet);font-size:27px;line-height:34px;align-self:flex-start}
 
 /* ---------- 章节 ---------- */
 .sec{padding-top:60px;padding-bottom:30px}
 .sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:0 0 26px}
 .sec-h .n{font-family:Inst,serif;font-size:56px;line-height:1;font-style:italic}
 .sec-h h2{margin:0;font-size:clamp(24px,2.8vw,34px);line-height:1.2;font-weight:800}
-.sec-h .hand{font-size:28px;line-height:1;transform:rotate(-2deg)}
+.sec-h .hand{font-size:30px;line-height:1;transform:rotate(-2deg)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:start}
 .tilt-l{transform:rotate(-.8deg)}.tilt-r{transform:rotate(.9deg)}
 .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px}
@@ -121,7 +125,8 @@ a{color:inherit}
    repeating-linear-gradient(to bottom,transparent 0 31px,#dcd8ee 31px 32px)}
 .lane{display:grid;grid-template-columns:130px repeat(4,minmax(0,1fr));gap:18px;padding:16px 0 22px;border-bottom:2px solid var(--ink)}
 .lane:last-of-type{border-bottom:0}
-.lane .t b{display:block;font-family:var(--hand);color:var(--violet);font-size:34px;line-height:1.05;font-weight:400}
+.lane .t b{display:block;font-weight:800;font-size:22px;line-height:1.2}
+.lane .t i{display:block;font-style:normal;font-size:26px;line-height:1;margin-top:2px}
 .lane .t span{font-size:12.5px;color:var(--mute);line-height:1.5;display:block;margin-top:6px}
 .lane h4{margin:0 0 6px;font-family:var(--mono);font-size:12.5px;color:var(--mute);font-weight:400}
 .lane ul{margin:0;padding:0;list-style:none;font-size:14.5px;line-height:1.55}
@@ -150,7 +155,7 @@ a{color:inherit}
 .bill .total{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-weight:700;font-size:15px;padding:6px 0}
 .bill .total b{font-family:Grot,var(--sans);font-size:clamp(30px,3.4vw,42px);letter-spacing:-.02em}
 .rate{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-size:14.5px;margin:4px 0 2px}
-.rate input{font:inherit;font-family:var(--hand);color:var(--violet);font-size:30px;width:4.4em;border:0;border-bottom:2px solid var(--violet);background:transparent;padding:0 4px;text-align:center;outline:none}
+.rate input{font:inherit;font-family:var(--hand);font-weight:700;color:var(--violet);font-size:30px;width:4.4em;border:0;border-bottom:2px solid var(--violet);background:transparent;padding:0 4px;text-align:center;outline:none}
 .rate input:focus{background:rgba(106,76,245,.08)}
 .sub-h{font-family:var(--mono);font-weight:700;font-size:14.5px;margin:18px 0 4px;display:flex;justify-content:space-between}
 .small{font-size:13px;color:var(--mute);line-height:1.6}
@@ -162,7 +167,8 @@ a{color:inherit}
 /* 页脚 */
 .foot{padding-top:40px;padding-bottom:70px;display:grid;justify-content:center}
 .foot .receipt{width:min(460px,100%)}
-.sign{font-family:var(--hand);color:var(--violet);font-size:54px;line-height:1;transform:rotate(-4deg);display:inline-block}
+.sign{font-family:var(--pen);color:var(--violet);font-size:64px;line-height:1;transform:rotate(-5deg);display:inline-block}
+.circ.yes{color:var(--violet);font-weight:800}
 
 @media(max-width:980px){
   .hero{grid-template-columns:minmax(0,440px);padding-bottom:40px}
@@ -193,7 +199,7 @@ a{color:inherit}
 </head>
 <body>
 
-<header class="top wrap"><span class="me">黎生</span><span>咖啡机合作 · 内部方案</span>
+<header class="top wrap"><span class="me">黎生<i>Li Sheng</i></span><span>咖啡机合作 · 内部方案</span>
   <nav><a href="#rec">01 录音</a><a href="#map">02 图谱</a><a href="#ai">03 AI 实测</a><a href="#list">04 清单</a><a href="#cost">05 成本</a></nav></header>
 
 <!-- 首屏：小票 + 回形针黄便签 -->
@@ -202,7 +208,7 @@ a{color:inherit}
     <p class="at">@ 黎生的工作台</p>
     <h1>Before The Plan</h1>
     <p class="zh-t">露营咖啡机 GEO 方案</p>
-    <p class="script hand">让 AI 找得到</p>
+    <p class="script pen">make it findable</p>
     <p class="say">豆包和元宝的 16 个回答里，<br>只有 2 个提到这类机器。</p>
     <p class="vol">Vol. 01 · 2026.12.02</p>
     <p class="typed">AI 不推荐它，理由很具体：怕没电、太吵、不如手摇。方案只做两件事：拿样机实测数字逐条回应，再把内容发到 AI 取材的地方——抖音、视频号、京东、什么值得买。先跑 2 周打底、3 个月内容，用数据说话。</p>
@@ -217,14 +223,14 @@ a{color:inherit}
         <svg class="scrib" viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M18 150 L70 40 L92 168 L150 34 L176 176 L236 40 L262 172 L322 46 L344 160 L386 70" fill="none" stroke="#6a4cf5" stroke-width="38" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>
         <b>GEO</b><span class="zh">被 AI 推荐</span>
       </div>
-      <p class="tiny">2/16 → 每周复测</p>
+      <p class="tiny">2/16 → re-test weekly</p>
     </div>
   </div>
 </section>
 
 <!-- 01 录音 -->
 <section class="sec wrap" id="rec">
-  <div class="sec-h"><span class="n">01</span><h2>录音里定了什么</h2><span class="hand">先对齐再动手</span></div>
+  <div class="sec-h"><span class="n">01</span><h2>录音里定了什么</h2><span class="hand">align first</span></div>
   <div class="two">
     <div class="slip tilt-l"><div class="receipt" id="memo"></div></div>
     <div class="notes" id="align"></div>
@@ -233,7 +239,7 @@ a{color:inherit}
 
 <!-- 02 图谱 -->
 <section class="sec wrap" id="map">
-  <div class="sec-h"><span class="n">02</span><h2>搜索词条图谱</h2><span class="hand">从怎么问，走到发什么</span></div>
+  <div class="sec-h"><span class="n">02</span><h2>搜索词条图谱</h2><span class="hand">from questions to content</span></div>
   <div class="slip"><div class="sheet" id="lanes"></div></div>
   <p class="legend"><span><span class="hl">紫色划线</span> = 12 月 1 日百度、淘宝、360 联想里真实出现的说法</span><span><span class="kbox">黑底</span> = 主推品类词</span><span>其余为按人群推演</span></p>
   <div class="cards" id="tiers"></div>
@@ -255,14 +261,14 @@ a{color:inherit}
       <p><b>直接对手</b>：<span class="hl">BRUNO</span>（约 ¥279，800mAh，满电约 15 次）和 <span class="hl">NICOH</span>（B02 约 ¥429）。</p>
       <p>我们的电池约 12 瓦时，是 BRUNO 的 <span class="circ">两倍</span>（推算，待实测）。</p>
       <p>老品牌包袱：AI 说 iCafilas“配件厂做整机、型号乱”。新品牌重新起名是对的。</p>
-      <p class="hand" style="font-size:28px">“三合一”这个词别用</p>
+      <p><b class="uline">“三合一”这个词别用</b></p>
     </div></div>
   </div>
 </section>
 
 <!-- 04 交付清单 -->
 <section class="sec wrap" id="list">
-  <div class="sec-h"><span class="n">04</span><h2>交付清单</h2><span class="hand">倒推出来的</span></div>
+  <div class="sec-h"><span class="n">04</span><h2>交付清单</h2><span class="hand">worked backwards</span></div>
   <div class="two">
     <div class="slip tilt-l"><div class="receipt" id="items"></div></div>
     <div>
@@ -285,7 +291,7 @@ a{color:inherit}
 
 <!-- 05 成本 -->
 <section class="sec wrap" id="cost">
-  <div class="sec-h"><span class="n">05</span><h2>成本核算</h2><span class="hand">大家先有共识</span></div>
+  <div class="sec-h"><span class="n">05</span><h2>成本核算</h2><span class="hand">agree on the numbers</span></div>
   <div class="two">
     <div class="slip tilt-r"><div class="receipt bill">
       <p class="at" style="margin-bottom:6px">@ 试点账单 · 3 个月</p>
@@ -302,7 +308,7 @@ a{color:inherit}
     <div>
       <div class="slip tilt-l"><div class="note">
         <div class="holes"><i></i><i></i><i></i></div>
-        <p class="hand" style="font-size:30px">建议先上起步档</p>
+        <p style="font-size:20px"><b class="uline">建议先上起步档</b></p>
         <p>甲方说最低成本是先小红书加公众号，但实测里豆包引用抖音、元宝附视频号，所以起步档也保留每月 8 条短视频。</p>
         <p>GEO 一个月出苗头，三个月看效果，所以试点按 3 个月算。</p>
       </div></div>
@@ -322,7 +328,7 @@ a{color:inherit}
     <div class="line wrap-v"><span class="k">依据</span><span class="dots"></span><span class="v">录音 32 分钟 · 产品包装 · 搜索联想 · 豆包元宝 16 题</span></div>
     <div class="line"><span class="k">状态</span><span class="dots"></span><span class="v">内部方案，未发甲方</span></div>
     <hr class="dash">
-    <p style="margin:6px 0 0;text-align:right"><span class="sign">黎生</span></p>
+    <p style="margin:10px 0 0;text-align:right"><span class="sign">Li Sheng</span><br><span class="small">黎生 · 签</span></p>
     <svg class="barcode" data-code="LISHENG-20261202" preserveAspectRatio="none" style="height:44px"></svg>
     <p class="code">LISHENG-20261202</p>
   </div></div>
@@ -337,12 +343,12 @@ const align=[['“市场上没有三合一”不成立','AI 已点名 BRUNO、NI
 document.getElementById('align').innerHTML=align.map(([h,p])=>`<div class="slip"><div class="note"><div class="holes"><i></i><i></i></div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 
 const lanes=[
- {t:'露营线',s:'主线 · 高客单、好拍',a:['70、80 后开始露营','只喝黑咖、手冲','怕带一堆器具、怕洗'],q:[['露营咖啡机哪个好',1],['户外咖啡机如何供电',1],['户外咖啡机的痛点',1],['磨豆机手动和电动哪个好',1],['充电咖啡机能托运吗',1]],c:['便携咖啡磨豆一体机','磨豆手冲一体机','户外咖啡机'],p:['约 12 瓦时电池（待实测杯数）','640 克，保温杯大小','免滤纸，少洗几样']},
- {t:'工位线',s:'走量 · 复购咖啡豆',a:['不想天天点外卖咖啡','工位放不下一整套','开会出差也想喝现磨'],q:[['办公室咖啡机推荐',1],['工位咖啡机',1],['办公室手冲简易版怎么制作',1],['出差咖啡机便携',1],['高铁咖啡粉能过安检吗',1]],c:['工位咖啡机','便携电动磨豆机','美式咖啡机研磨一体'],p:['一键出粉（15 克几秒待测）','豆仓能存豆','噪音（待测分贝）']},
- {t:'送礼线',s:'最弱 · 只在节日发力',a:['送领导、客户、父亲','要体面不俗','对方爱喝黑咖'],q:[['送领导礼物咖啡好吗',1],['手磨咖啡机礼盒',1],['中年男人礼物送什么好',1],['父亲节礼物送爸爸实用',1]],c:['咖啡机礼盒','手冲咖啡套装礼盒'],p:['黑色磁吸礼盒','商务款外观','配一包豆子']}
+ {t:'露营线',e:'camping',s:'主线 · 高客单、好拍',a:['70、80 后开始露营','只喝黑咖、手冲','怕带一堆器具、怕洗'],q:[['露营咖啡机哪个好',1],['户外咖啡机如何供电',1],['户外咖啡机的痛点',1],['磨豆机手动和电动哪个好',1],['充电咖啡机能托运吗',1]],c:['便携咖啡磨豆一体机','磨豆手冲一体机','户外咖啡机'],p:['约 12 瓦时电池（待实测杯数）','640 克，保温杯大小','免滤纸，少洗几样']},
+ {t:'工位线',e:'at the desk',s:'走量 · 复购咖啡豆',a:['不想天天点外卖咖啡','工位放不下一整套','开会出差也想喝现磨'],q:[['办公室咖啡机推荐',1],['工位咖啡机',1],['办公室手冲简易版怎么制作',1],['出差咖啡机便携',1],['高铁咖啡粉能过安检吗',1]],c:['工位咖啡机','便携电动磨豆机','美式咖啡机研磨一体'],p:['一键出粉（15 克几秒待测）','豆仓能存豆','噪音（待测分贝）']},
+ {t:'送礼线',e:'gifting',s:'最弱 · 只在节日发力',a:['送领导、客户、父亲','要体面不俗','对方爱喝黑咖'],q:[['送领导礼物咖啡好吗',1],['手磨咖啡机礼盒',1],['中年男人礼物送什么好',1],['父亲节礼物送爸爸实用',1]],c:['咖啡机礼盒','手冲咖啡套装礼盒'],p:['黑色磁吸礼盒','商务款外观','配一包豆子']}
 ];
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-document.getElementById('lanes').innerHTML=lanes.map(l=>`<div class="lane"><div class="t"><b>${l.t}</b><span>${l.s}</span></div>
+document.getElementById('lanes').innerHTML=lanes.map(l=>`<div class="lane"><div class="t"><b>${l.t}</b><i class="hand">${l.e}</i><span>${l.s}</span></div>
 <div><h4>心态</h4><ul>${li(l.a)}</ul></div>
 <div><h4>问 AI 的话</h4><ul>${l.q.map(([x,v])=>`<li>${v?`<span class="hl">${x}</span>`:x}</li>`).join('')}</ul></div>
 <div><h4>承接品类词</h4><ul>${l.c.map((x,i)=>`<li>${i?x:`<span class="k">${x}</span>`}</li>`).join('')}</ul></div>
@@ -360,7 +366,7 @@ const qa=[
  ['露营用电动还是手摇磨豆机','手摇优先：怕没电、低温、噪音','手摇优先：泰摩 C5、MAVO',0],
  ['iCafilas 咖啡机怎么样','“配件厂做整机”，型号乱','入门便携胶囊机，有漏水吐槽',2],
  ['两只海豚磨豆一体机怎么样','主讲手摇；顺带提 BRUNO','当成便携意式机',2]];
-document.getElementById('qa').innerHTML=qa.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]==1?'<span class="circ hand" style="font-size:24px">有</span>':r[3]==2?'<span class="no">不涉及</span>':'<span class="no">没有</span>'}</td></tr>`).join('');
+document.getElementById('qa').innerHTML=qa.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="r">${r[3]==1?'<span class="circ yes">有</span>':r[3]==2?'<span class="no">不涉及</span>':'<span class="no">没有</span>'}</td></tr>`).join('');
 
 const reasons=[['露营电动不如手摇','怕没电、低温、噪音、粉不匀、易坏 → 实测满电杯数、0℃ 续航、分贝、粉的照片'],['工位磨豆太吵','豆包建议磨豆放家里 → 噪音实测，拍茶水间 30 秒磨好'],['500 元内别送机器','两家都劝送礼盒 → 做成“机器 + 豆子”器具套装，只在节日发力'],['一体只是装进一个筒','“磨完仍要自己注热水” → 卖点说少带、少洗，别说一键出咖啡'],['“三合一”会被理解错','被当成胶囊意式机 → 不用“三合一”当主词']];
 document.getElementById('reasons').innerHTML=reasons.map(([b,s])=>`<div class="card"><b>${b}</b><span>${s}</span></div>`).join('');
