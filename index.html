@@ -9,8 +9,7 @@
 @font-face{font-family:Inst;src:url(assets/fonts/InstrumentSerif-400-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Inst;font-style:italic;src:url(assets/fonts/InstrumentSerif-400-italic.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Script;font-weight:700;src:url(assets/fonts/Caveat-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Grot;font-weight:700;src:url(assets/fonts/Inter-700-normal.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Grot;font-weight:500;src:url(assets/fonts/Inter-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Grot;font-weight:100 900;src:url(assets/fonts/Inter-700-normal.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Pen;src:url(assets/fonts/Pen.woff) format("woff");font-display:swap}
 :root{
   --desk:#efeee9;--paper:#f4f0e7;--ink:#151413;--mute:#6f6a62;--rule:#d9d2c4;
@@ -87,6 +86,7 @@ a{color:inherit}
 /* ---------- 顶部 ---------- */
 .top{display:flex;align-items:baseline;gap:18px;padding-top:18px;padding-bottom:10px;font-size:13px;color:var(--mute)}
 .top .me{font-weight:800;font-size:17px;color:var(--ink);line-height:1}
+.top .me img{height:46px;width:auto;margin-left:10px;vertical-align:-12px}
 .top .me i{font-family:var(--pen);font-style:normal;color:var(--violet);font-size:32px;margin-left:8px;font-weight:400;vertical-align:-6px}
 .top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono)}
 .top nav a{text-decoration:none}
@@ -98,8 +98,9 @@ a{color:inherit}
 .hero .slip-r .receipt>*{max-width:340px}
 .hero .slip-n{transform:rotate(4.5deg) translate(-40px,118px);z-index:2}
 .hero .note{--pt:60px;min-height:520px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:60px 30px 40px 54px}
-.big{position:relative;display:block;width:100%;text-align:center;padding:40px 0}
-.big b{position:relative;z-index:1;font-family:Grot,var(--sans);font-weight:700;font-size:clamp(64px,8.4vw,112px);letter-spacing:-.03em;line-height:1}
+.big{position:relative;width:100%;aspect-ratio:420/260;display:grid;place-items:center}
+.big .scrib{left:-6%;width:110%;top:-8%;height:116%}
+.big b{position:relative;z-index:1;display:block;font-family:Grot,var(--sans);font-weight:500;font-size:clamp(58px,7.2vw,96px);letter-spacing:-.035em;line-height:1;margin-left:-14%;transform:translateY(4%)}
 .big .zh{display:block;position:relative;z-index:1;font-weight:800;font-size:clamp(26px,3vw,36px);margin-top:12px;letter-spacing:.02em}
 .note .tiny{font-family:var(--hand);font-weight:700;color:var(--violet);font-size:27px;line-height:34px;align-self:flex-start}
 
@@ -167,6 +168,7 @@ a{color:inherit}
 /* 页脚 */
 .foot{padding-top:40px;padding-bottom:70px;display:grid;justify-content:center}
 .foot .receipt{width:min(460px,100%)}
+.sig{width:min(260px,70%);height:auto;transform:rotate(-4deg);margin:4px 0 -4px}
 .sign{font-family:var(--pen);color:var(--violet);font-size:64px;line-height:1;transform:rotate(-5deg);display:inline-block}
 .circ.yes{color:var(--violet);font-weight:800}
 
@@ -199,7 +201,7 @@ a{color:inherit}
 </head>
 <body>
 
-<header class="top wrap"><span class="me">黎生<i>Li Sheng</i></span><span>咖啡机合作 · 内部方案</span>
+<header class="top wrap"><span class="me">黎生<img src="assets/sig-violet-sm.png" alt="黎生签名"></span><span>咖啡机合作 · 内部方案</span>
   <nav><a href="#rec">01 录音</a><a href="#map">02 图谱</a><a href="#ai">03 AI 实测</a><a href="#list">04 清单</a><a href="#cost">05 成本</a></nav></header>
 
 <!-- 首屏：小票 + 回形针黄便签 -->
@@ -219,11 +221,7 @@ a{color:inherit}
     <svg class="clip" style="left:70px;top:-96px" viewBox="0 0 54 150"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#8d9097"/><stop offset=".45" stop-color="#f4f5f7"/><stop offset="1" stop-color="#9a9da3"/></linearGradient></defs><path d="M17 40 V118 a10 10 0 0 0 20 0 V22 a15 15 0 0 0 -30 0 V128 a20 20 0 0 0 40 0 V48" fill="none" stroke="url(#cg)" stroke-width="5" stroke-linecap="round"/></svg>
     <div class="note">
       <div class="holes"><i></i><i></i><i></i></div>
-      <div class="big">
-        <svg class="scrib" viewBox="0 0 400 220" preserveAspectRatio="none"><path d="M18 150 L70 40 L92 168 L150 34 L176 176 L236 40 L262 172 L322 46 L344 160 L386 70" fill="none" stroke="#6a4cf5" stroke-width="38" stroke-linejoin="miter" stroke-miterlimit="2"/></svg>
-        <b>GEO</b><span class="zh">被 AI 推荐</span>
-      </div>
-      <p class="tiny">2/16 → re-test weekly</p>
+      <div class="big"><svg class="scrib" viewBox="-20 0 440 250" preserveAspectRatio="none"><g fill="#6a4cf5"><polygon points="53.9,198.8 121.9,4.8 54.1,47.2 -13.9,241.2"/><polygon points="121.9,4.8 155.9,210.8 88.1,253.2 54.1,47.2"/><polygon points="155.9,210.8 227.9,-1.2 160.1,41.2 88.1,253.2"/><polygon points="227.9,-1.2 259.9,206.8 192.1,249.2 160.1,41.2"/><polygon points="259.9,206.8 329.9,-3.2 262.1,39.2 192.1,249.2"/><polygon points="329.9,-3.2 359.9,200.8 292.1,243.2 262.1,39.2"/><polygon points="359.9,200.8 425.9,30.8 358.1,73.2 292.1,243.2"/></g></svg><b>Findable</b></div>
     </div>
   </div>
 </section>
@@ -328,7 +326,7 @@ a{color:inherit}
     <div class="line wrap-v"><span class="k">依据</span><span class="dots"></span><span class="v">录音 32 分钟 · 产品包装 · 搜索联想 · 豆包元宝 16 题</span></div>
     <div class="line"><span class="k">状态</span><span class="dots"></span><span class="v">内部方案，未发甲方</span></div>
     <hr class="dash">
-    <p style="margin:10px 0 0;text-align:right"><span class="sign">Li Sheng</span><br><span class="small">黎生 · 签</span></p>
+    <p style="margin:10px 0 0;text-align:right"><img class="sig" src="assets/sig-violet.png" alt="黎生签名"><br><span class="small">黎生 · 签</span></p>
     <svg class="barcode" data-code="LISHENG-20261202" preserveAspectRatio="none" style="height:44px"></svg>
     <p class="code">LISHENG-20261202</p>
   </div></div>
